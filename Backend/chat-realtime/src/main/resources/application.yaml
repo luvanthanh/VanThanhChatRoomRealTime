@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: chat-realtime
+  datasource:
+    url: jdbc:mysql://localhost:3306/ChatRoomRealtime
+    username: root
+    password: "@Luvanthanh24072005"
+
+server:
+  port: 8087
+  servlet:
+    context-path: /ChatRoomRealtime
+jpa:
+  hibernate:
+    ddl-auto: update
+  show-sql: true
+
