@@ -13,7 +13,5 @@ import lombok.NoArgsConstructor;
 public class UserUpdateRequest {
     private String userName;
     private String password;
-    private String email;
     private String phone;
-    private String address;
 }

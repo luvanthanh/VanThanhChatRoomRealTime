@@ -26,40 +26,4 @@ public class UserService {
     private UserMapper userMapper;
 
 
-    public APIResponse<UserResponse> createUser(@RequestBody UserCreationRequest request){
-        User user = new User();
-
-        user = userMapper.toUser(request);
-        PasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10);
-        user.setPassword(passwordEncoder.encode(user.getPassword()));
-
-        String roles = Role.USER.name();
-        user.setRole(roles);
-        userRepository.save(user);
-
-        UserResponse userResponse = userMapper.toUserResponse(user);
-        return APIResponse.<UserResponse>builder()
-                .code(1000)
-                .message(" Đã thêm user thành công !")
-                .data(userResponse)
-                .build();
-    }
-
-
-    public APIResponse<UserResponse> updateUser(@RequestBody UserUpdateRequest request , @PathVariable String userId) {
-        User user = userRepository.findById(userId)
-                .orElseThrow(()-> new RuntimeException("User not found!"));
-
-        userMapper.toUpdateUser(user, request);
-        userRepository.save(user);
-        UserResponse userResponse = userMapper.toUserResponse(user);
-        return APIResponse.<UserResponse>builder()
-                .code(1000)
-                .message(" đã update user thành công!")
-                .data(userResponse)
-                .build();
-    }
-
-
-
 }

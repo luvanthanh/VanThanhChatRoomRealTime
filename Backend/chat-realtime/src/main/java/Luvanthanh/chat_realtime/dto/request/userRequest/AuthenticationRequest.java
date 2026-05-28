@@ -10,7 +10,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 
-public class LoginRequest {
+public class AuthenticationRequest {
     private String userName;
-    private String password;
+    private String userPassword;
 }

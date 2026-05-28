@@ -12,8 +12,6 @@ import lombok.NoArgsConstructor;
 @Builder
 public class UserResponse {
     private String userName;
-    private String email;
-    private String phone;
-    private String address;
-    private Boolean isOnline;
+    private String userPhone;
+    private String userAvatar;
 }

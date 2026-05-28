@@ -12,10 +12,7 @@ import lombok.NoArgsConstructor;
 @Builder
 public class UserCreationRequest {
     private String userName;
-    private String password;
-    private String email;
-    private String phone;
-    private String address;
-    private Boolean isOnline;
-    private String role;
+    private String userPassword;
+    private String userPhone;
+    private String userAvatar;
 }

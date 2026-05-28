@@ -18,11 +18,9 @@ public class User {
     @GeneratedValue(strategy = GenerationType.UUID)
     private String userId;
     private String userName;
-    private String password;
-    private String email;
-    private String phone;
-    private String address;
-    private Boolean isOnline;
+    private String userPassword;
+    private String userPhone;
+    private Boolean userStatus;
+    private String userAvatar;
     private String role;
-
 }

@@ -15,3 +15,5 @@ jpa:
     ddl-auto: update
   show-sql: true
 
+jwt:
+  signerKey: "iibCe8bCDuK8ziYesVMoeyJcZ6Lmp9jwwOGTMc7KzMYVi3wU18uypgq0Mh6YHNQN"
