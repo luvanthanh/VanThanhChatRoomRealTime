@@ -1,6 +1,6 @@
-package Luvanthanh.chat_realtime.dto.request.userRequest;
+package Luvanthanh.chat_realtime.Entity.entity;
 
-
+import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -10,9 +10,18 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @NoArgsConstructor
 @Builder
-public class UserCreationRequest {
+@Entity
+@Table(name = "users")
+public class User {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String userId;
     private String userName;
     private String userPassword;
     private String userPhone;
+    private Boolean userStatus;
     private String userAvatar;
+    private String role;
 }
+

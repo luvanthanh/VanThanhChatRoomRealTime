@@ -1,5 +1,4 @@
-package Luvanthanh.chat_realtime.Entity.userEntity;
-
+package Luvanthanh.chat_realtime.Entity.entity;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Builder;

@@ -1,4 +1,4 @@
-package Luvanthanh.chat_realtime.Entity.userEntity;
+package Luvanthanh.chat_realtime.Entity.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -7,7 +7,6 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDateTime;
-import java.util.Date;
 
 @Data
 @AllArgsConstructor
@@ -15,7 +14,7 @@ import java.util.Date;
 @Builder
 @Entity
 @Table(name ="messages")
-public class Messages {
+public class Message {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String messageId;

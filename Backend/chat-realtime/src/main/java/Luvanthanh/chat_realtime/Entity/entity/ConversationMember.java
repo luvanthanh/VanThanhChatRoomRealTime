@@ -1,5 +1,4 @@
-package Luvanthanh.chat_realtime.Entity.userEntity;
-
+package Luvanthanh.chat_realtime.Entity.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -13,7 +12,8 @@ import lombok.NoArgsConstructor;
 @Builder
 @Entity
 @Table(name ="conversations_members")
-public class ConversationsMembers {
+
+public class ConversationMember {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private String conversationMemberId;

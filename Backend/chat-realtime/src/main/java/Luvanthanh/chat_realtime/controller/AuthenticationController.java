@@ -1,12 +1,13 @@
-package Luvanthanh.chat_realtime.controller.userController;
+package Luvanthanh.chat_realtime.controller;
 
 
-import Luvanthanh.chat_realtime.dto.request.userRequest.AuthenticationRequest;
-import Luvanthanh.chat_realtime.dto.request.userRequest.UserCreationRequest;
+
+import Luvanthanh.chat_realtime.dto.request.AuthenticationRequest;
+import Luvanthanh.chat_realtime.dto.request.UserCreationRequest;
 import Luvanthanh.chat_realtime.dto.response.APIResponse;
 import Luvanthanh.chat_realtime.dto.response.AuthenticationResponse;
 import Luvanthanh.chat_realtime.dto.response.UserResponse;
-import Luvanthanh.chat_realtime.service.userService.AuthenticationService;
+import Luvanthanh.chat_realtime.service.AuthenticationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -40,3 +41,4 @@ public class AuthenticationController {
     }
 
 }
+

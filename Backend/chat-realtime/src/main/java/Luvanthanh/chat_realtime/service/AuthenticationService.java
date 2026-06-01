@@ -1,14 +1,15 @@
-package Luvanthanh.chat_realtime.service.userService;
+package Luvanthanh.chat_realtime.service;
+
 
 
 import Luvanthanh.chat_realtime.Entity.enums.Role;
-import Luvanthanh.chat_realtime.Entity.userEntity.User;
-import Luvanthanh.chat_realtime.dto.request.userRequest.AuthenticationRequest;
-import Luvanthanh.chat_realtime.dto.request.userRequest.UserCreationRequest;
+import Luvanthanh.chat_realtime.Entity.entity.User;
+import Luvanthanh.chat_realtime.dto.request.AuthenticationRequest;
+import Luvanthanh.chat_realtime.dto.request.UserCreationRequest;
 import Luvanthanh.chat_realtime.dto.response.AuthenticationResponse;
 import Luvanthanh.chat_realtime.dto.response.UserResponse;
-import Luvanthanh.chat_realtime.mapper.userMapper.UserMapper;
-import Luvanthanh.chat_realtime.repository.userRepository.UserRepository;
+import Luvanthanh.chat_realtime.mapper.UserMapper;
+import Luvanthanh.chat_realtime.repository.UserRepository;
 import com.nimbusds.jose.*;
 import com.nimbusds.jose.crypto.MACSigner;
 import com.nimbusds.jwt.JWTClaimsSet;
@@ -28,7 +29,7 @@ import java.util.UUID;
 public class AuthenticationService {
 
     @Autowired
-     UserRepository userRepository;
+    UserRepository userRepository;
 
     @Autowired
     PasswordEncoder passwordEncoder;
@@ -37,9 +38,9 @@ public class AuthenticationService {
     UserMapper userMapper;
 
     @Value("${jwt.signerKey}")
-    private String SIGER_KEY;
+    private String SIGNER_KEY;
 
-//    đăng kí
+    //    đăng kí
     public UserResponse register(UserCreationRequest request) {
         if(userRepository.existsByUserName(request.getUserName())){
             throw new RuntimeException("User has been in database! ");
@@ -55,8 +56,7 @@ public class AuthenticationService {
 
         userRepository.save(user);
         return userMapper.toUserResponse(user);
-
-
+        
     }
 
     public AuthenticationResponse login(AuthenticationRequest request) {
@@ -94,7 +94,7 @@ public class AuthenticationService {
 
         try
         {
-            jwsObject.sign(new MACSigner(SIGER_KEY.getBytes()));
+            jwsObject.sign(new MACSigner(SIGNER_KEY.getBytes()));
             return  jwsObject.serialize();
         }
         catch (JOSEException exception)
