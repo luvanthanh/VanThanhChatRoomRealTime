@@ -12,6 +12,6 @@ import lombok.extern.slf4j.Slf4j;
 @NoArgsConstructor
 @Builder
 public class AuthenticationResponse {
-    private boolean  authenticated;
+    private boolean authenticated;
     private String token;
 }

@@ -15,7 +15,6 @@ import com.nimbusds.jwt.JWTClaimsSet;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -32,17 +31,18 @@ public class AuthenticationService {
      UserRepository userRepository;
 
     @Autowired
-    PasswordEncoder passwordEncoder = new BCryptPasswordEncoder(10);
+    PasswordEncoder passwordEncoder;
 
     @Autowired
     UserMapper userMapper;
 
     @Value("${jwt.signerKey}")
-    private String SINGER_KEY;
+    private String SIGER_KEY;
 
+//    đăng kí
     public UserResponse register(UserCreationRequest request) {
         if(userRepository.existsByUserName(request.getUserName())){
-            throw new RuntimeException(" User has been in database! ");
+            throw new RuntimeException("User has been in database! ");
         }
 
         User  user = new User();
@@ -54,13 +54,27 @@ public class AuthenticationService {
         user.setRole(Role.USER.name());
 
         userRepository.save(user);
-        UserResponse userResponse = userMapper.toUserResponse(user);
+        return userMapper.toUserResponse(user);
 
-        return  userResponse;
+
     }
 
     public AuthenticationResponse login(AuthenticationRequest request) {
+        User user = userRepository.findByUserName(request.getUserName())
+                .orElseThrow(() -> new RuntimeException("User not found!"));
 
+        boolean checkPassword = passwordEncoder.matches(request.getUserPassword(), user.getUserPassword());
+        if(!checkPassword){
+            throw new  RuntimeException("Wrong password!");
+        }
+        else{
+            String token = generateToken(user);
+
+            return AuthenticationResponse.builder()
+                    .authenticated(true)
+                    .token(token)
+                    .build();
+        }
     }
 
     private String generateToken(User user)
@@ -68,7 +82,7 @@ public class AuthenticationService {
         JWSHeader jwsHeader= new JWSHeader(JWSAlgorithm.HS512);
         JWTClaimsSet jwtClaimsSet= new JWTClaimsSet.Builder()
                 .subject(user.getUserName())
-                .issuer("Van Thanh Shop")
+                .issuer("Van Thanh Web chat realtime! ")
                 .issueTime(new Date())
                 .expirationTime(new Date(
                         Instant.now().plus(1, ChronoUnit.HOURS).toEpochMilli()))
@@ -80,7 +94,7 @@ public class AuthenticationService {
 
         try
         {
-            jwsObject.sign(new MACSigner(SINGER_KEY.getBytes()));
+            jwsObject.sign(new MACSigner(SIGER_KEY.getBytes()));
             return  jwsObject.serialize();
         }
         catch (JOSEException exception)
